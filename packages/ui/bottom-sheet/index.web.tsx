@@ -2,24 +2,36 @@ import { ComponentProps, FC, Fragment, forwardRef, useMemo } from "react";
 import { Platform } from "react-native";
 import { Drawer } from "vaul";
 import { convertSnapPoints } from "./util";
-import { BSHandleProps } from "./types";
+import { BSHandleProps, BottomSheetViewProps } from "./types";
 
 const BottomSheet = Fragment;
 
 const BottomSheetView = forwardRef<
   HTMLDivElement,
-  {
-    children: React.ReactNode;
-    ref?: React.Ref<HTMLDivElement>;
-    className?: string;
-  }
->(({ children, className }, ref) => (
+  BottomSheetViewProps & { ref?: React.Ref<HTMLDivElement> }
+>(({ children, className, title = "Universal Bottom Sheet" }, ref) => (
   <Drawer.Portal>
     <Drawer.Overlay className="fixed inset-0 bg-black/40" />
     <Drawer.Content
       ref={ref}
       className={`bg-white shadow-lg flex flex-col rounded-t-[10px] h-full mt-24 fixed bottom-0 left-0 right-0 ${className}`}
     >
+      <Drawer.Title
+        className="sr-only"
+        style={{
+          position: "absolute",
+          width: "1px",
+          height: "1px",
+          padding: 0,
+          margin: "-1px",
+          overflow: "hidden",
+          clip: "rect(0, 0, 0, 0)",
+          whiteSpace: "nowrap",
+          border: 0,
+        }}
+      >
+        {title}
+      </Drawer.Title>
       {children}
     </Drawer.Content>
   </Drawer.Portal>

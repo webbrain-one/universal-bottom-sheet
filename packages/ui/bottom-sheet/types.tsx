@@ -52,5 +52,11 @@ export interface BottomSheetProps extends DialogProps, BSProps {
   isOpen?: boolean;
   snapPoints?: Pick<BSProps, "snapPoints">["snapPoints"];
 }
+
+export interface BottomSheetViewProps {
+  children: React.ReactNode;
+  className?: string;
+  title?: string;
+}
 //#endregion
 
