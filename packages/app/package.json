@@ -4,6 +4,6 @@
     "main": "index.ts",
     "license": "MIT",
     "dependencies": {
-        "react-native-reanimated": "~3.10.1"
+        "react-native-reanimated": "~4.1.1"
     }
 }

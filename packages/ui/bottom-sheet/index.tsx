@@ -8,7 +8,7 @@ import BottomSheet, {
 } from "@gorhom/bottom-sheet";
 import type { BottomSheetModal as BSModalType } from "@gorhom/bottom-sheet";
 import { cssInterop } from "nativewind";
-import { BottomSheetProps, BSHandleProps } from "./types";
+import { BottomSheetProps, BSHandleProps, BottomSheetViewProps } from "./types";
 
 const BottomSheetTrigger = Fragment;
 
@@ -27,7 +27,7 @@ const BottomSheetModal = forwardRef<
 
 const BottomSheetView = cssInterop(BSView, {
   className: "style",
-});
+}) as React.ComponentType<BottomSheetViewProps>;
 
 const BottomSheetScrollView = cssInterop(BSScrollView, {
   className: "style",

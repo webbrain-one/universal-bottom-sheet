@@ -8,6 +8,7 @@ const config: Config = {
     "../../packages/**/*.{js,ts,jsx,tsx}",
   ],
   important: "html",
+  darkMode: "class", // Configure dark mode to use class strategy
   presets: [require("nativewind/preset")],
   theme: {
     extend: {},
